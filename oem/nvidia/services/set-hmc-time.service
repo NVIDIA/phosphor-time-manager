@@ -1,16 +1,24 @@
 [Unit]
-Description=Sync BMC time to HMC via Redfish
-After=platform_init.service
+Description=Keep the HMC clock aligned to this BMC (NTP mode or DateTime push)
+After=platform_init.service network-online.target hmc-ntp-server.service
 Wants=network-online.target
-After=network-online.target
+# Started by the timer, by the HMC link device returning and by hand; the
+# BMC images set a small default start limit, which must not block a run.
+StartLimitIntervalSec=0
 
 [Service]
 Type=oneshot
 ExecStart=/usr/libexec/hmc-time-sync
 SyslogIdentifier=hmc-time-sync
-Restart=on-failure
-StartLimitIntervalSec=300
-StartLimitBurst=5
+# Last outcome, so a steady state logs once; tmpfs, reset by a reboot.
+RuntimeDirectory=hmc-time-sync
+RuntimeDirectoryPreserve=yes
+# The tool always exits 0; its retries to reach the HMC stop after 150 s
+# (an HMC answers Redfish 75 to 95 s after its USB link returns).
+TimeoutStartSec=240
 
 [Install]
-WantedBy=multi-user.target
+# multi-user.target: at boot. The device unit: again whenever the USB link
+# to the HMC re-enumerates (the HMC rebooted), so the HMC is back in NTP
+# mode within seconds instead of at the next timer tick.
+WantedBy=multi-user.target sys-subsystem-net-devices-hmcusb0.device

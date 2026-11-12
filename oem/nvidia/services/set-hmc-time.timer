@@ -1,8 +1,9 @@
 [Unit]
-Description=Trigger HMC time sync every hour
+Description=Re-assert the HMC time-sync state every 10 minutes
 
 [Timer]
-OnUnitActiveSec=1h
+OnBootSec=2min
+OnUnitActiveSec=10min
 
 [Install]
 WantedBy=timers.target
