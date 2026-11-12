@@ -17,13 +17,13 @@ option(
     'hmc-time-sync',
     type: 'feature',
     value: 'disabled',
-    description: 'nvidia-oem: Periodically push BMC wall-clock to HMC via Redfish PATCH',
+    description: 'nvidia-oem: Keep the HMC clock aligned to this BMC over Redfish (NTP mode when this BMC serves NTP, DateTime write otherwise)',
 )
 option(
     'hmc-time-sync-host',
     type: 'string',
     value: '172.31.13.251',
-    description: 'nvidia-oem: IP address of the HMC for hmc-time-sync Redfish PATCH',
+    description: 'nvidia-oem: Address of the HMC for hmc-time-sync Redfish requests',
 )
 
 # Commandline variables list
