@@ -35,13 +35,14 @@ endif
 
 if get_option('hmc-time-sync').enabled()
     curl_dep = dependency('libcurl')
+    nlohmann_json_dep = dependency('nlohmann_json', include_type: 'system')
 
     executable(
         'hmc-time-sync',
         'hmc_time_sync.cpp',
         include_directories: include_directories('..'),
         implicit_include_directories: false,
-        dependencies: [curl_dep, phosphor_logging_dep],
+        dependencies: [curl_dep, nlohmann_json_dep, phosphor_logging_dep],
         cpp_args: [
             '-DHMC_TIME_SYNC_HOST="' + get_option('hmc-time-sync-host') + '"',
         ],
