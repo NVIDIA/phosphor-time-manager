@@ -33,3 +33,25 @@ foreach tests : test_list
     )
 endforeach
 
+
+###################################################################
+# hmc-time-sync: Redfish body interpretation and the per-run decision
+# (header-only). The tool's own build requires nlohmann_json; the test
+# only uses it when present so other test builds need not install it.
+nlohmann_json_test_dep = dependency(
+    'nlohmann_json',
+    include_type: 'system',
+    required: false,
+)
+if nlohmann_json_test_dep.found()
+    test(
+        'TestHmcTimeSyncParse',
+        executable(
+            'TestHmcTimeSyncParse',
+            'TestHmcTimeSyncParse.cpp',
+            include_directories: ['.', '../'],
+            implicit_include_directories: false,
+            dependencies: [gtest, gmock, nlohmann_json_test_dep],
+        ),
+    )
+endif
